@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar · Private research assistant</title>
+<meta name="description" content="Ask questions across your PDFs and notes. Hybrid BM25 + semantic retrieval, cross-encoder reranking, cited answers and a built-in retrieval evaluation harness. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><path d='M14 20 L32 12 L50 20 L32 28 Z' fill='%23fff'/><path d='M20 25 v10 c0 4 24 4 24 0 v-10' fill='none' stroke='%23fff' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🎓 Scholar <small>private research assistant</small></div>
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="ask">Ask</button>
+    <button data-tab="library">Library <span id="docCount" class="count">0</span></button>
+    <button data-tab="eval">Evaluate</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-ask">
+    <form id="askForm" class="ask">
+      <input id="q" placeholder="Ask a question about your documents…" autocomplete="off" aria-label="Question">
+      <select id="mode" aria-label="Retrieval mode">
+        <option value="hybrid-rerank">Hybrid + rerank</option>
+        <option value="hybrid">Hybrid (RRF)</option>
+        <option value="dense">Semantic</option>
+        <option value="bm25">Keyword (BM25)</option>
+      </select>
+      <button class="btn">Ask</button>
+    </form>
+    <label class="opt"><input type="checkbox" id="useReader" checked> Extract an exact answer with a reading-comprehension model (DistilBERT-SQuAD, ~65 MB)</label>
+    <div class="examples" id="examples"></div>
+    <p class="status" id="status">Load the sample notes or add your PDFs in the Library tab.</p>
+    <div id="answer" hidden>
+      <article class="card"><h2>Answer <small id="timing"></small></h2><div id="answerText" class="answer"></div></article>
+      <article class="card"><h2>Sources</h2><ol id="sources" class="sources"></ol></article>
+    </div>
+  </section>
+
+  <section id="tab-library" hidden>
+    <article class="card">
+      <label class="drop" id="drop" for="files">Drop PDFs, .txt or .md files here or click to choose<br><small>Text is extracted and indexed in your browser and stored in IndexedDB.</small></label>
+      <input type="file" id="files" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" multiple hidden>
+      <div class="row"><button class="btn ghost" id="loadSamples">Load sample notes (3 docs)</button>
+        <label>Chunking <select id="strategy"><option value="sentence">sentence-aware</option><option value="fixed">fixed window</option></select></label>
+        <label>Size <select id="size"><option>80</option><option selected>120</option><option>200</option><option>300</option></select> words</label>
+      </div>
+      <div class="progress" id="indexing" hidden><progress id="prog"></progress><span id="progLabel"></span></div>
+    </article>
+    <article class="card"><h2>Documents <small id="libStats"></small></h2><ul id="docs" class="docs"></ul></article>
+  </section>
+
+  <section id="tab-eval" hidden>
+    <article class="card">
+      <h2>Retrieval evaluation</h2>
+      <p class="muted">Compares the four retrieval modes on the same queries. <b>Synthetic</b> queries are generated from your own chunks (keywords from a salient sentence); the source chunk is the ground truth. <b>Paraphrased</b> questions are hand-written for the sample notes and share few words with the answer, which is where semantic search should earn its keep.</p>
+      <div class="row"><button class="btn" id="evalSyn">Run on synthetic queries</button><button class="btn ghost" id="evalLab">Run on paraphrased questions (sample notes)</button></div>
+      <div class="progress" id="evalProg" hidden><progress id="eProg"></progress><span id="eLabel"></span></div>
+    </article>
+    <article class="card" id="evalOut" hidden>
+      <h2 id="evalTitle">Results</h2>
+      <div class="table"><table><thead><tr><th>Mode</th><th>Recall@1</th><th>Recall@5</th><th>Recall@10</th><th>MRR</th><th>nDCG@10</th><th>ms / query</th></tr></thead><tbody id="evalRows"></tbody></table></div>
+      <h3>Misses for the best mode</h3><ul id="misses" class="misses"></ul>
+    </article>
+  </section>
+</main>
+<footer>🔒 Documents, embeddings and questions stay in this browser · models: bge-small-en-v1.5 (embeddings), ms-marco-MiniLM-L-6-v2 (reranker) via transformers.js<div class="sm-badge-row"><a class="sm-badge" href="https://kenkaneki132.github.io/" title="See more projects by Sreevatsav Mourila"><svg class="sm-badge-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sm-badge-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sm-badge-g)"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="ui-monospace,Menlo,monospace" font-size="26" font-weight="700" fill="#06121a">SM</text></svg><span>Sreevatsav Mourila · Portfolio</span><span class="sm-badge-arrow" aria-hidden="true">→</span></a></div></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

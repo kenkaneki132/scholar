@@ -1,0 +1,22 @@
+[
+  { "question": "How can a client safely repeat a charge request without billing someone twice?", "answer": "The server records the key together with the outcome of the first successful attempt" },
+  { "question": "What stops two simultaneous duplicate requests from both running?", "answer": "atomic set-if-not-exists operation" },
+  { "question": "Why add randomness to wait times between attempts?", "answer": "prevents thousands of clients from retrying in lockstep" },
+  { "question": "What trade-off appears when the network splits the cluster?", "answer": "during a partition a system must either reject some requests" },
+  { "question": "Why might the newest data disappear if the primary machine dies?", "answer": "a leader crash can lose the most recent writes" },
+  { "question": "How does the algorithm avoid two nodes campaigning at the same moment?", "answer": "Election timeouts are randomized" },
+  { "question": "Why are clusters built with an odd number of machines?", "answer": "A five-node cluster therefore tolerates two failures" },
+  { "question": "What happens when a hot cached entry expires under heavy traffic?", "answer": "many requests can miss at once and overwhelm the database" },
+  { "question": "Where do messages go when they keep failing to process?", "answer": "A dead-letter queue collects messages that repeatedly fail" },
+  { "question": "Why can't a language model answer about my private files on its own?", "answer": "rarely includes private documents" },
+  { "question": "What is the downside of cutting text into equal-sized pieces?", "answer": "they cut sentences and ideas in half" },
+  { "question": "When does keyword ranking fail to match the right passage?", "answer": "Its weakness is vocabulary mismatch" },
+  { "question": "Why is combining two retrievers by their ranks safer than by their scores?", "answer": "Reciprocal rank fusion avoids the problem by using only ranks" },
+  { "question": "Why not run the most accurate relevance model over every document?", "answer": "it is too slow to run over a whole corpus" },
+  { "question": "What bias do automatically generated test questions introduce?", "answer": "Synthetic sets built from copied keywords flatter lexical search" },
+  { "question": "How should an assistant recover when it sends malformed parameters to a function?", "answer": "returning a structured error message to the model lets it correct the call" },
+  { "question": "When is a single assistant better than a team of assistants?", "answer": "a single well-instrumented agent is often the better starting point" },
+  { "question": "How do you stop a chatbot from being tricked into reading data it shouldn't?", "answer": "A deterministic policy layer outside the model authorizes every data request" },
+  { "question": "Why should saving facts to long-term storage be checked?", "answer": "a single bad write can mislead every later turn" },
+  { "question": "How can you measure the effect of giving an assistant access to a new data source?", "answer": "Simulated users let the same scenario be replayed under different configurations" }
+]
